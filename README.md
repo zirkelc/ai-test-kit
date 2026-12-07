@@ -7,8 +7,10 @@
 
 <p align="center">Test kit for AI SDK apps: mock models, content builders and stream helpers, fully type-safe</p>
 <p align="center">
-  <a href="https://www.npmjs.com/package/ai-test-kit" alt="ai-test-kit"><img src="https://img.shields.io/npm/dt/ai-test-kit?label=ai-test-kit"></a> <a href="https://github.com/zirkelc/ai-test-kit/actions/workflows/ci.yml" alt="CI"><img src="https://img.shields.io/github/actions/workflow/status/zirkelc/ai-test-kit/ci.yml?branch=main"></a>
+  <a href="https://www.npmjs.com/package/ai-test-kit"><img src="https://img.shields.io/npm/dw/ai-test-kit?label=downloads&logo=npm&style=flat-square&labelColor=30363D&logoColor=white&color=30363D" alt="ai-test-kit weekly downloads"></a> <a href="https://github.com/zirkelc/ai-test-kit"><img src="https://img.shields.io/github/stars/zirkelc/ai-test-kit?label=stars&logo=github&style=flat-square&labelColor=30363D&logoColor=white&color=30363D" alt="GitHub stars"></a> <a href="https://x.com/zirkelc"><img src="https://img.shields.io/badge/follow-@zirkelc-30363D?logo=x&style=flat-square&labelColor=30363D&logoColor=white&color=30363D" alt="Follow @zirkelc on X"></a>
 </p>
+
+<p align="center"><sub>More for the AI SDK: <a href="https://github.com/zirkelc/ai-retry">ai-retry</a> · <a href="https://github.com/zirkelc/ai-tool-set">ai-tool-set</a> · <a href="https://github.com/zirkelc/ai-stream-utils">ai-stream-utils</a> · <a href="https://github.com/zirkelc/ai-resumable-stream">ai-resumable-stream</a></sub></p>
 
 </div>
 
