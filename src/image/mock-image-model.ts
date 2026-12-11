@@ -1,5 +1,5 @@
 import type { ImageModelV4, ImageModelV4CallOptions } from '@ai-sdk/provider';
-import { fn, type Mock } from '@vitest/spy';
+import { type Mock, vi } from 'vitest';
 import { type CallDelayOptions, delayOrAbort, type ErrorInput, isErrorInput } from '../internal/delay.js';
 import { defaultProvider, nextModelId } from '../internal/identity.js';
 import { type GeneratedImages, Image } from './image.js';
@@ -78,9 +78,9 @@ const pickResponse = (
 };
 
 /**
- * An `ImageModelV4` mock whose `doGenerate` is a spy function. Every call is recorded on
- * `doGenerate.mock.calls` (the spy is vitest-compatible, so the full Vitest spy API and matchers work,
- * but the call record can also be read without the Vitest runner). Created via {@link MockImageModel.from}.
+ * An `ImageModelV4` mock whose `doGenerate` is a spy function. Every call is recorded on `doGenerate.mock.calls` (the
+ * spy is a `vi.fn()` spy of the installed Vitest, so the full Vitest spy API and matchers work, but the call record
+ * can also be read without the Vitest runner). Created via {@link MockImageModel.from}.
  */
 class ImageModelMock implements ImageModelV4 {
   /** The image model spec version this mock implements. */
@@ -101,7 +101,7 @@ class ImageModelMock implements ImageModelV4 {
     this.modelId = options.modelId ?? nextModelId();
     this.maxImagesPerCall = options.maxImagesPerCall ?? 1;
 
-    this.doGenerate = fn(async (callOptions: ImageModelV4CallOptions) => {
+    this.doGenerate = vi.fn(async (callOptions: ImageModelV4CallOptions) => {
       const response = pickResponse(input, this.doGenerate.mock.calls.length - 1);
       return resolveGenerate(response, callOptions, this.modelId);
     });

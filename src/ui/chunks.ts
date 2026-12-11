@@ -161,9 +161,11 @@ export const createUIChunks = <METADATA = unknown, DATA extends UIDataTypes = UI
     { id = '1', length, separator }: UIChunkBlockOptions = {},
   ): Array<UIMessageChunk<METADATA, DATA>> => [
     { type: 'text-start', id },
-    ...tokenize(text, { length, separator }).map(
-      (delta): UIMessageChunk<METADATA, DATA> => ({ type: 'text-delta', id, delta }),
-    ),
+    ...tokenize(text, { length, separator }).map((delta): UIMessageChunk<METADATA, DATA> => ({
+      type: 'text-delta',
+      id,
+      delta,
+    })),
     { type: 'text-end', id },
   ],
 
@@ -173,9 +175,11 @@ export const createUIChunks = <METADATA = unknown, DATA extends UIDataTypes = UI
     { id = '1', length, separator }: UIChunkBlockOptions = {},
   ): Array<UIMessageChunk<METADATA, DATA>> => [
     { type: 'reasoning-start', id },
-    ...tokenize(text, { length, separator }).map(
-      (delta): UIMessageChunk<METADATA, DATA> => ({ type: 'reasoning-delta', id, delta }),
-    ),
+    ...tokenize(text, { length, separator }).map((delta): UIMessageChunk<METADATA, DATA> => ({
+      type: 'reasoning-delta',
+      id,
+      delta,
+    })),
     { type: 'reasoning-end', id },
   ],
 

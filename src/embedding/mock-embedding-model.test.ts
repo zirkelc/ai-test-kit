@@ -223,6 +223,18 @@ describe('MockEmbeddingModel', () => {
       const input = model.doEmbed.mock.calls[0];
       expect(input).toEqual([callOptions]);
     });
+
+    test('should be cleared by vi.clearAllMocks()', async () => {
+      // Arrange
+      const model = MockEmbeddingModel.from([[0.1]]);
+      await model.doEmbed(callOptions);
+
+      // Act
+      vi.clearAllMocks();
+
+      // Assert
+      expect(model.doEmbed.mock.calls.length).toBe(0);
+    });
   });
 
   describe('options', () => {

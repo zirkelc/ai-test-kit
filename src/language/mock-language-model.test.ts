@@ -502,6 +502,20 @@ describe('MockLanguageModel', () => {
       expect(primary.doGenerate).toHaveBeenCalledTimes(1);
       expect(fallback.doGenerate).toHaveBeenCalledTimes(0);
     });
+
+    test('should be cleared by vi.clearAllMocks()', async () => {
+      // Arrange
+      const model = MockLanguageModel.from('hi');
+      await generateText({ model, prompt: 'question', ...Options.generate });
+      await streamText({ model, prompt: 'question', ...Options.stream }).consumeStream();
+
+      // Act
+      vi.clearAllMocks();
+
+      // Assert
+      expect(model.doGenerate.mock.calls.length).toBe(0);
+      expect(model.doStream.mock.calls.length).toBe(0);
+    });
   });
 
   describe('callOptions', () => {

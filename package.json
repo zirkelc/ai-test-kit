@@ -37,32 +37,30 @@
     "format:ci": "oxfmt --check",
     "prepare": "husky"
   },
-  "dependencies": {
-    "@vitest/spy": "^4.0.0"
-  },
   "devDependencies": {
     "@ai-sdk/provider": "^4.0.3",
     "@ai-sdk/provider-utils": "^5.0.12",
-    "@arethetypeswrong/cli": "^0.18.2",
+    "@arethetypeswrong/core": "^0.18.5",
     "@total-typescript/tsconfig": "^1.0.4",
-    "@types/node": "^25.2.3",
+    "@types/node": "^26.6.12",
     "ai": "^7.0.35",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "oxfmt": "^0.30.0",
-    "oxlint": "^1.45.0",
-    "oxlint-tsgolint": "^0.11.5",
-    "pkg-pr-new": "^0.0.63",
-    "publint": "^0.3.17",
-    "tsdown": "^0.20.3",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3",
-    "vitest": "^4.0.18"
+    "lint-staged": "^17.7.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "pkg-pr-new": "^0.0.95",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.10",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@ai-sdk/provider": "^4.0.0",
     "@ai-sdk/provider-utils": "^5.0.0",
-    "ai": "^7.0.0"
+    "ai": "^7.0.0",
+    "vitest": "^4.0.0 || ^5.0.0"
   },
   "lint-staged": {
     "*.{js,ts,tsx,jsx}": [

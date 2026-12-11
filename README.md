@@ -24,7 +24,7 @@ The AI SDK ships `MockLanguageModelV4` and a few other test primitives, but they
 - **Generate content and stream parts**: assemble valid `text-start` → `text-delta` → `text-end` → `finish` streams by hand
 - **Simulate and consume streams**: simulate streams with delays and drain them to assert on the chunks
 
-This library turns that boilerplate into one-liners, ready to use. Models are vitest-compatible spy functions, so you can assert on calls with the full Vitest API while also reading the recorded call arguments directly (and the call record works under any test runner, or none).
+This library turns that boilerplate into one-liners, ready to use. The spies of the models are `vi.fn()` spies of your own Vitest, so you can assert on calls with the full Vitest API while also reading the recorded call arguments directly.
 
 ### Installation
 
@@ -39,7 +39,7 @@ npm install -D ai-test-kit@2 # for AI SDK v6
 npm install -D ai-test-kit@3 # for AI SDK v7
 ```
 
-`ai` is a peer dependency. The spy engine ships with the kit via [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy), so Vitest itself is not required — the recorded call data works under any test runner, or none.
+`ai` and `vitest` (4 or 5) are peer dependencies. The spies of the mock models are `vi.fn()` spies of the Vitest in your project: they have its `Mock` type, so a `vi.fn()` of your own can replace them, and `vi.clearAllMocks()` clears them. You can read the recorded call data without the Vitest runner, but the `vitest` package must be installed.
 
 ## Usage
 
@@ -341,7 +341,7 @@ streamText({ model, prompt: 'x', ...Options.stream });
 
 #### Inspecting Calls
 
-`doGenerate` and `doStream` are vitest-compatible spy functions (powered by [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy)), so the full Vitest spy API and matchers work. Every call is recorded on `doGenerate.mock.calls` / `doStream.mock.calls`, which you can read without the Vitest runner (so the kit works under any test runner, or none).
+`doGenerate` and `doStream` are `vi.fn()` spies of the Vitest in your project, so the full Vitest spy API and matchers work. Every call is recorded on `doGenerate.mock.calls` / `doStream.mock.calls`, which you can read without the Vitest runner.
 
 ```typescript
 const model = MockLanguageModel.from('hi');
