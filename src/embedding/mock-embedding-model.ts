@@ -1,5 +1,5 @@
 import type { EmbeddingModelV4, EmbeddingModelV4CallOptions, EmbeddingModelV4Result } from '@ai-sdk/provider';
-import { fn, type Mock } from '@vitest/spy';
+import { type Mock, vi } from 'vitest';
 import { type CallDelayOptions, delayOrAbort, type ErrorInput, isErrorInput } from '../internal/delay.js';
 import { defaultProvider, nextModelId } from '../internal/identity.js';
 import { Embedding, type EmbeddingVector } from './embedding.js';
@@ -81,9 +81,9 @@ const pickResponse = (
 };
 
 /**
- * An `EmbeddingModelV4` mock whose `doEmbed` is a spy function. Every call is recorded on
- * `doEmbed.mock.calls` (the spy is vitest-compatible, so the full Vitest spy API and matchers work, but
- * the call record can also be read without the Vitest runner). Created via {@link MockEmbeddingModel.from}.
+ * An `EmbeddingModelV4` mock whose `doEmbed` is a spy function. Every call is recorded on `doEmbed.mock.calls` (the
+ * spy is a `vi.fn()` spy of the installed Vitest, so the full Vitest spy API and matchers work, but the call record
+ * can also be read without the Vitest runner). Created via {@link MockEmbeddingModel.from}.
  */
 class EmbeddingModelMock implements EmbeddingModelV4 {
   /** The embedding model spec version this mock implements. */
@@ -107,7 +107,7 @@ class EmbeddingModelMock implements EmbeddingModelV4 {
     this.maxEmbeddingsPerCall = options.maxEmbeddingsPerCall ?? 1;
     this.supportsParallelCalls = options.supportsParallelCalls ?? true;
 
-    this.doEmbed = fn(async (callOptions: EmbeddingModelV4CallOptions) => {
+    this.doEmbed = vi.fn(async (callOptions: EmbeddingModelV4CallOptions) => {
       const response = pickResponse(input, this.doEmbed.mock.calls.length - 1);
       return resolveEmbed(response, callOptions);
     });

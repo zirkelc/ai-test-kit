@@ -178,6 +178,18 @@ describe('MockImageModel', () => {
       expect(model.doGenerate.mock.calls.length).toBe(1);
       expect(model.doGenerate.mock.calls[0]?.[0].prompt).toBe('a cat');
     });
+
+    test('should be cleared by vi.clearAllMocks()', async () => {
+      // Arrange
+      const model = MockImageModel.from([base64Png1x1]);
+      await generateImage({ model, prompt: 'a cat' });
+
+      // Act
+      vi.clearAllMocks();
+
+      // Assert
+      expect(model.doGenerate.mock.calls.length).toBe(0);
+    });
   });
 
   describe('options', () => {

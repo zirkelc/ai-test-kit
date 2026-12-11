@@ -8,7 +8,7 @@ import type {
   LanguageModelV4StreamResult,
   LanguageModelV4Usage,
 } from '@ai-sdk/provider';
-import { fn, type Mock } from '@vitest/spy';
+import { type Mock, vi } from 'vitest';
 import { type CallDelayOptions, delayOrAbort, type ErrorInput, isErrorInput } from '../internal/delay.js';
 import { defaultProvider, nextModelId } from '../internal/identity.js';
 import { Language } from './language.js';
@@ -181,9 +181,9 @@ const pickResponse = (input: MockResponse | Array<MockResponse>, callIndex: numb
 
 /**
  * A `LanguageModelV4` mock whose `doGenerate`/`doStream` are spy functions. Every call is recorded on
- * `doGenerate.mock.calls` / `doStream.mock.calls` (the spies are vitest-compatible, so the full Vitest
- * spy API and matchers work, but the call record can also be read without the Vitest runner). Instances
- * are created via the {@link MockLanguageModel} factory.
+ * `doGenerate.mock.calls` / `doStream.mock.calls` (the spies are `vi.fn()` spies of the installed Vitest, so the full
+ * Vitest spy API and matchers work, but the call record can also be read without the Vitest runner). Instances are
+ * created via the {@link MockLanguageModel} factory.
  */
 class LanguageModelMock implements LanguageModelV4 {
   /** The language model spec version this mock implements. */
@@ -205,12 +205,12 @@ class LanguageModelMock implements LanguageModelV4 {
     this.provider = options.provider ?? defaultProvider;
     this.modelId = options.modelId ?? nextModelId();
 
-    this.doGenerate = fn(async (callOptions: LanguageModelV4CallOptions) => {
+    this.doGenerate = vi.fn(async (callOptions: LanguageModelV4CallOptions) => {
       const response = pickResponse(input, this.doGenerate.mock.calls.length - 1);
       return resolveGenerate(response, callOptions);
     });
 
-    this.doStream = fn(async (callOptions: LanguageModelV4CallOptions) => {
+    this.doStream = vi.fn(async (callOptions: LanguageModelV4CallOptions) => {
       const response = pickResponse(input, this.doStream.mock.calls.length - 1);
       return resolveStream(response, callOptions);
     });
