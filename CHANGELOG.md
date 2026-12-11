@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.4.0](https://github.com/zirkelc/ai-test-kit/compare/v3.3.1...v3.4.0) (2026-12-11)
+
+
+### Features
+
+* use the spies and the Mock type of the installed vitest ([#34](https://github.com/zirkelc/ai-test-kit/issues/34)) ([d8500f8](https://github.com/zirkelc/ai-test-kit/commit/d8500f88ae91598cba8667cedac4803bfc253669))
+
+
+### Documentation
+
+* use a common badge row and link related packages in the README header ([a7ff6e9](https://github.com/zirkelc/ai-test-kit/commit/a7ff6e93f936228ab25734157d42eb89aff7eb73))
+
 ## [3.3.1](https://github.com/zirkelc/ai-test-kit/compare/v3.3.0...v3.3.1) (2026-08-11)
 
 
