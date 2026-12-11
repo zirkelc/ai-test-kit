@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/zirkelc/ai-test-kit/compare/v3.4.0...v4.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* `vitest` (`^4.0.0 || ^5.0.0`) is a required peer dependency and replaces the `@vitest/spy` dependency. npm fails to install the kit next to vitest 3 or older, and package managers that do not install peers fail to import `vitest` when the kit loads.
+
+### Features
+
+* require vitest 4 or 5 as a peer dependency ([#35](https://github.com/zirkelc/ai-test-kit/issues/35)) ([695cab1](https://github.com/zirkelc/ai-test-kit/commit/695cab1089c6606121838c276ff62c3e65414273))
+
 ## [3.4.0](https://github.com/zirkelc/ai-test-kit/compare/v3.3.1...v3.4.0) (2026-12-11)
 
 
