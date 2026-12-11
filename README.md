@@ -32,11 +32,12 @@ This library turns that boilerplate into one-liners, ready to use. The spies of 
 > Version compatibility:
 >
 > - Use [`ai-test-kit@2.x`](https://github.com/zirkelc/ai-test-kit/tree/v2.x) for AI SDK v6 (provider spec `v3`)
-> - Use [`ai-test-kit@3.x`](https://github.com/zirkelc/ai-test-kit/tree/v3.x) for AI SDK v7 (provider spec `v4`)
+> - Use [`ai-test-kit@3.x`](https://github.com/zirkelc/ai-test-kit/tree/v3.x) for AI SDK v7 (provider spec `v4`) without a Vitest peer (spies from `@vitest/spy` 4)
+> - Use [`ai-test-kit@4.x`](https://github.com/zirkelc/ai-test-kit/tree/v4.x) for AI SDK v7 (provider spec `v4`) with Vitest 4 or 5 as a peer (spies from your own Vitest)
 
 ```bash
 npm install -D ai-test-kit@2 # for AI SDK v6
-npm install -D ai-test-kit@3 # for AI SDK v7
+npm install -D ai-test-kit@4 # for AI SDK v7 and Vitest 4 or 5
 ```
 
 `ai` and `vitest` (4 or 5) are peer dependencies. The spies of the mock models are `vi.fn()` spies of the Vitest in your project: they have its `Mock` type, so a `vi.fn()` of your own can replace them, and `vi.clearAllMocks()` clears them. You can read the recorded call data without the Vitest runner, but the `vitest` package must be installed.
